@@ -464,7 +464,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
         <label class="campo">Cédula o pasaporte *<input id="identificacion" maxlength="20"></label>
         <label class="campo">Fecha de nacimiento *<input id="nacimiento" type="date" autocomplete="bday" min="1940-01-01"></label>
         <label class="campo">Correo electrónico *<input id="email" type="email" inputmode="email" autocomplete="email"></label>
-        <label class="campo">Teléfono celular *<input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="09…"></label>
+        <label class="campo">Celular de Ecuador (WhatsApp) *<input id="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="0991234567"><span class="ayuda">10 dígitos, empieza con 09.</span></label>
         <div class="campo">Ciudad de residencia *
           <div class="combo" id="comboCiudad">
             <input id="ciudad" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaCiudades"
@@ -831,6 +831,13 @@ function leerArchivo(file) {
 }
 
  
+function celularEc(t) {
+  let d = String(t || '').replace(/[\s\-().]/g, '');
+  if (/^\+?5939\d{8}$/.test(d)) d = '0' + d.replace(/^\+?593/, '');
+  return /^09\d{8}$/.test(d) ? d : '';
+}
+$('telefono').addEventListener('input', () => { const t = $('telefono'), limpio = t.value.replace(/\D/g, '').slice(0, 10); if (t.value !== limpio) t.value = limpio; });   
+ 
 function edadDe(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return NaN;
   const h = new Date(); let e = h.getFullYear() - Number(m[1]);
@@ -846,6 +853,9 @@ $('form').addEventListener('submit', async e => {
   const faltan = obligatorios.filter(([id]) => !v(id));
   if (faltan.length) { $(faltan[0][0]).focus(); return error('Completa: ' + faltan.map(f => f[1]).join(', ') + '.'); }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { $('email').focus(); return error('Revisa tu correo electrónico.'); }
+  const cel = celularEc(v('telefono'));
+  if (!cel) { $('telefono').focus(); return error('Ingresa un celular de Ecuador: 10 dígitos que empiezan con 09 (ej. 0991234567).'); }
+  $('telefono').value = cel;
   const edad = edadDe(v('nacimiento'));
   if (!v('nacimiento')) { $('nacimiento').focus(); return error('Ingresa tu fecha de nacimiento.'); }
   if (!(edad >= 15 && edad <= 80)) { $('nacimiento').focus(); return error('Revisa tu fecha de nacimiento.'); }

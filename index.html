@@ -21,7 +21,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
 <title>Trabaja con nosotros — PUNTO 99</title>
   <base target="_top">
   <meta charset="utf-8">
-  <meta name="theme-color" content="#3a3ec4">
+  <meta name="theme-color" content="#0002ee">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -29,17 +29,17 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
 <style>
    
   :root {
-    --azul: #3a3ec4; --azul-2: #2c2f9e; --azul-claro: #eceefb; --azul-medio: #c9cbf2;
-    --amarillo: #eadf72; --amarillo-claro: #fbf7dc;
-    --lima: #c2e070; --lima-claro: #eff7d8;
-    --rojo: #cf4a46; --rojo-claro: #fbeceb;
+    --azul: #0002ee; --azul-2: #0001b3; --azul-claro: #e8e9ff; --azul-medio: #c2c3ff;
+    --amarillo: #ffff00; --amarillo-claro: #ffffd9;
+    --lima: #bfff00; --lima-claro: #f4ffcc;
+    --rojo: #e20000; --rojo-claro: #fde5e5;
     --negro: #1c1c1a; --blanco: #ffffff;
     --tinta: #1c1c1a; --suave: #5a5a55; --tenue: #8d8d87;
     --gris-claro: #f1f1ee; --borde: #e2e2dd; --borde-2: #cdcdc7;
     --fondo: #f3f3f8; --tarjeta: #ffffff;
     --radio: 4px; --radio-chico: 4px;
     --sombra: 0 2px 10px rgba(28,28,26,.06);
-    --sombra-alta: 0 14px 34px rgba(44,47,158,.16);
+    --sombra-alta: 0 14px 34px rgba(0,1,179,.16);
     --f-titulo: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --f-comp: "Loto", "Lexend", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --rapido: .18s cubic-bezier(.2,.8,.2,1);
@@ -58,11 +58,11 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
    
   .fondo-color { position: fixed; inset: -20%; z-index: -2; pointer-events: none;
     background:
-      radial-gradient(38% 42% at 12% 18%, rgba(58,62,196,.28), transparent 70%),
-      radial-gradient(34% 40% at 88% 22%, rgba(194,224,112,.45), transparent 70%),
-      radial-gradient(40% 44% at 78% 88%, rgba(234,223,114,.40), transparent 70%),
-      radial-gradient(30% 34% at 22% 86%, rgba(58,62,196,.16), transparent 70%),
-      radial-gradient(24% 26% at 52% 50%, rgba(207,74,70,.08), transparent 70%),
+      radial-gradient(38% 42% at 12% 18%, rgba(0,2,238,.28), transparent 70%),
+      radial-gradient(34% 40% at 88% 22%, rgba(191,255,0,.45), transparent 70%),
+      radial-gradient(40% 44% at 78% 88%, rgba(255,255,0,.40), transparent 70%),
+      radial-gradient(30% 34% at 22% 86%, rgba(0,2,238,.16), transparent 70%),
+      radial-gradient(24% 26% at 52% 50%, rgba(226,0,0,.08), transparent 70%),
       var(--fondo);
     animation: flotar 38s ease-in-out infinite alternate; }
   @keyframes flotar {
@@ -72,7 +72,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
   }
    
   .marca-agua { position: fixed; z-index: -1; right: -6vw; bottom: -18vw; font-family: var(--f-titulo); font-weight: 400;
-    font-size: 56vw; line-height: .8; letter-spacing: -.06em; color: rgba(58,62,196,.07); pointer-events: none; user-select: none; }
+    font-size: 56vw; line-height: .8; letter-spacing: -.06em; color: rgba(0,2,238,.07); pointer-events: none; user-select: none; }
 
    
   .logo99 { display: block; width: 58px; height: auto; flex: none; transition: transform var(--rapido); }
@@ -92,7 +92,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
     transition: border-color var(--rapido), box-shadow var(--rapido); }
   input:hover, select:hover, textarea:hover { border-color: var(--azul-medio); }
   textarea { resize: vertical; min-height: 96px; }
-  input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--azul); box-shadow: 0 0 0 4px rgba(58,62,196,.16); }
+  input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--azul); box-shadow: 0 0 0 4px rgba(0,2,238,.16); }
   .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
   .completo { grid-column: 1 / -1; }
 
@@ -103,7 +103,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
     transition: transform var(--rapido), box-shadow var(--rapido), background var(--rapido), color var(--rapido), border-color var(--rapido); }
   .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--negro); }
   .btn:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--negro); }
-  .btn:focus-visible { outline: 0; box-shadow: 0 0 0 4px rgba(58,62,196,.25); }
+  .btn:focus-visible { outline: 0; box-shadow: 0 0 0 4px rgba(0,2,238,.25); }
   .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
   .btn.primario { background: var(--azul); border-color: var(--azul); color: #fff; }
   .btn.primario:hover { background: var(--azul-2); border-color: var(--azul-2); box-shadow: 4px 4px 0 var(--lima); }
@@ -211,7 +211,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
     .vac-sel .objetivo-t { display: block; font-family: var(--f-comp); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .75; margin-top: 14px; }
     .vac-sel .objetivo { white-space: pre-line; margin-top: 4px !important; }
 
-    .vac-sel { position: relative; overflow: hidden; background: linear-gradient(120deg, var(--azul) 0%, #4f53d2 60%, #5d61d8 100%); color: #fff; }
+    .vac-sel { position: relative; overflow: hidden; background: linear-gradient(120deg, var(--azul) 0%, #1a1cf0 60%, #3d3ff5 100%); color: #fff; }
     .vac-sel::after { content: '99'; position: absolute; right: -8px; bottom: -46px; font-size: 170px; font-weight: 700; letter-spacing: -.06em;
       color: rgba(255,255,255,.08); pointer-events: none; }
     .vac-sel > * { position: relative; z-index: 1; }
@@ -275,7 +275,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
     .combo-lista li.activo, .combo-lista li:hover { background: var(--azul-claro); }
     .combo-lista li.otra { border-top: 1px solid var(--borde); margin-top: 4px; color: var(--suave); }
     .combo-lista li.nada { cursor: default; color: var(--suave); background: none; }
-    .combo.ok input { border-color: #9fc24a; }
+    .combo.ok input { border-color: #99cc00; }
      
     .rango { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
     .rango .moneda { display: grid; place-items: center; border-radius: var(--radio-chico); background: var(--gris-claro); font-weight: 700; font-size: 13px; }
@@ -284,26 +284,26 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
     .sala { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; animation: entrar .4s ease-out both; }
     .escenario { position: relative; overflow: hidden; border-radius: 12px; padding: 24px; min-height: 540px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; background: linear-gradient(160deg, #ffffff 0%, var(--azul-claro) 55%, var(--lima-claro) 100%); box-shadow: var(--sombra); }
-    .escenario::after { content: '99'; position: absolute; left: -10px; bottom: -60px; font-size: 220px; font-weight: 700; letter-spacing: -.06em; color: rgba(58,62,196,.06); }
+    .escenario::after { content: '99'; position: absolute; left: -10px; bottom: -60px; font-size: 220px; font-weight: 700; letter-spacing: -.06em; color: rgba(0,2,238,.06); }
     .escenario > * { position: relative; z-index: 1; }
     .avatar-wrap { display: flex; flex-direction: column; align-items: center; }
     #avatar { width: min(300px, 64vw); height: auto; border-radius: 50%; transition: box-shadow .3s; }
-    .avatar-wrap.hablando #avatar { box-shadow: 0 0 0 8px rgba(58,62,196,.16), 0 0 0 18px rgba(58,62,196,.07); }
-    .avatar-wrap.escuchando #avatar { box-shadow: 0 0 0 8px rgba(194,224,112,.5); animation: escucha 1.6s infinite; }
+    .avatar-wrap.hablando #avatar { box-shadow: 0 0 0 8px rgba(0,2,238,.16), 0 0 0 18px rgba(0,2,238,.07); }
+    .avatar-wrap.escuchando #avatar { box-shadow: 0 0 0 8px rgba(191,255,0,.5); animation: escucha 1.6s infinite; }
     #ojos { transform-box: fill-box; transform-origin: center; transition: transform .07s; }
     #ojosSonrisa, #boca, #mejillas { transform-box: fill-box; transform-origin: center; }
     #ojos.parpadeo { transform: scaleY(.08); }
     #avatarFoto { width: min(300px, 64vw); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid #fff; box-shadow: var(--sombra);
       transition: box-shadow .25s, transform .25s; }
-    .avatar-wrap.hablando #avatarFoto { box-shadow: 0 0 0 calc(6px + var(--voz, 0) * 12px) rgba(58,62,196,.18), var(--sombra); }
-    .avatar-wrap.escuchando #avatarFoto { box-shadow: 0 0 0 8px rgba(194,224,112,.55); }
+    .avatar-wrap.hablando #avatarFoto { box-shadow: 0 0 0 calc(6px + var(--voz, 0) * 12px) rgba(0,2,238,.18), var(--sombra); }
+    .avatar-wrap.escuchando #avatarFoto { box-shadow: 0 0 0 8px rgba(191,255,0,.55); }
     .estado-avatar { margin-top: 14px; font-family: var(--f-comp); font-size: 12.5px; background: #fff; padding: 5px 12px; border-radius: 99px; box-shadow: var(--sombra); }
     .subtitulo { margin-top: 18px; min-height: 66px; max-width: 460px; text-align: center; font-size: 17px; line-height: 1.5; }
     .progreso { width: 100%; max-width: 380px; height: 6px; background: rgba(255,255,255,.8); border-radius: 99px; margin-top: 16px; overflow: hidden; }
     #barraProgreso { height: 100%; width: 0; background: linear-gradient(90deg, var(--azul), var(--lima)); transition: width .5s; }
     @keyframes respira { 50% { transform: translateY(-2px) rotate(.4deg); } }
     @keyframes piensa { 50% { transform: rotate(-2.5deg) translateY(-2px); } }
-    @keyframes escucha { 50% { box-shadow: 0 0 0 16px rgba(194,224,112,.25); } }
+    @keyframes escucha { 50% { box-shadow: 0 0 0 16px rgba(191,255,0,.25); } }
 
     .panel-chat { background: rgba(255,255,255,.97); border-radius: 12px; box-shadow: var(--sombra); display: flex; flex-direction: column; min-height: 540px; max-height: 78vh; }
     .chat-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--borde); }
@@ -364,7 +364,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
     .acciones-chat { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
     .acciones-chat .primario { margin-left: auto; }
     .btn.mic.grabando { background: var(--rojo-claro); border-color: var(--rojo); color: var(--rojo); animation: latido-btn 1.2s infinite; }
-    @keyframes latido-btn { 50% { box-shadow: 0 0 0 6px rgba(207,74,70,.15); } }
+    @keyframes latido-btn { 50% { box-shadow: 0 0 0 6px rgba(226,0,0,.15); } }
     .terminar { font: inherit; font-family: var(--f-comp); font-size: 12.5px; border: 0; background: none; color: var(--suave); text-decoration: underline; cursor: pointer; padding: 8px 0 0; }
 
     .fin-icono { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; background: var(--lima);
@@ -531,7 +531,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
           <img id="avatarFoto" class="oculto" alt="Nova">
           <svg id="avatar" viewBox="0 0 240 260" aria-label="Avatar de la entrevistadora">
             <defs>
-              <linearGradient id="gFondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eceefb"/><stop offset="1" stop-color="#eff7d8"/></linearGradient>
+              <linearGradient id="gFondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e9ff"/><stop offset="1" stop-color="#f4ffcc"/></linearGradient>
               <radialGradient id="gPiel" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#f6cdae"/><stop offset=".75" stop-color="#eab695"/><stop offset="1" stop-color="#dca283"/></radialGradient>
               <linearGradient id="gPelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3328"/><stop offset="1" stop-color="#22160f"/></linearGradient>
               <linearGradient id="gSaco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4347cc"/><stop offset="1" stop-color="#2f32a8"/></linearGradient>
@@ -541,9 +541,9 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
             <g clip-path="url(#recorte)">
               <g id="cuerpo">
                 <path d="M30 262 C36 214 68 196 104 190 L120 208 L136 190 C172 196 204 214 210 262 Z" fill="url(#gSaco)"/>
-                <path d="M104 190 L120 224 L136 190 Z" fill="#c2e070"/>
-                <path d="M104 190 L115 232 L99 238 L88 202 Z" fill="#2c2f9e"/>
-                <path d="M136 190 L125 232 L141 238 L152 202 Z" fill="#2c2f9e"/>
+                <path d="M104 190 L120 224 L136 190 Z" fill="#bfff00"/>
+                <path d="M104 190 L115 232 L99 238 L88 202 Z" fill="#0001b3"/>
+                <path d="M136 190 L125 232 L141 238 L152 202 Z" fill="#0001b3"/>
                 <circle cx="156" cy="226" r="3.2" fill="none" stroke="#fff" stroke-width="1.4"/>
                 <text x="161" y="231" font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="12" fill="#fff" letter-spacing="-.6">99</text>
               </g>
@@ -552,7 +552,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
                 <path d="M106 158 L106 188 Q120 197 134 188 L134 158 Z" fill="#d9a07f"/>
                 <path d="M106 170 Q120 180 134 170 L134 160 L106 160 Z" fill="#c98e70" opacity=".45"/>
                 <ellipse cx="79" cy="114" rx="6" ry="10" fill="#e3aa8a"/><ellipse cx="161" cy="114" rx="6" ry="10" fill="#e3aa8a"/>
-                <circle cx="79" cy="127" r="3.2" fill="#c2e070"/><circle cx="161" cy="127" r="3.2" fill="#c2e070"/>
+                <circle cx="79" cy="127" r="3.2" fill="#bfff00"/><circle cx="161" cy="127" r="3.2" fill="#bfff00"/>
                 <path d="M78 104 C78 70 98 54 120 54 C142 54 162 70 162 104 C162 136 148 166 120 172 C92 166 78 136 78 104 Z" fill="url(#gPiel)"/>
                 <path d="M77 104 C74 68 96 48 124 50 C152 52 168 74 163 102 C152 82 134 72 110 75 C96 78 86 88 77 104 Z" fill="url(#gPelo)"/>
                 <path d="M124 51 C140 56 150 68 152 84 C144 72 134 64 122 62 Z" fill="#5b4033" opacity=".55"/>

@@ -446,7 +446,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
       <p class="intro">Todo el proceso toma unos <b>15 minutos</b> y se hace de una sola vez, en 3 pasos: tus datos, una entrevista virtual con Nova y listo.</p>
       <ul class="requisitos">
         <li><span class="ico-r">📄</span><div><b>Tu hoja de vida</b><span>En PDF o como foto (PNG o JPG), máximo 10 MB. Si postulas desde el celular, tenla guardada en el teléfono o en Drive.</span></div><em class="obl">Obligatorio</em></li>
-        <li><span class="ico-r">🎨</span><div><b>Tu portafolio</b><span>Si tienes: un archivo PDF o imagen, o el enlace a tu Behance, web o Drive.</span></div><em>Opcional</em></li>
+        <li><span class="ico-r">🎨</span><div><b>Tu portafolio</b><span id="portTxt">Si tienes: un archivo PDF o imagen, o el enlace a tu Behance, web o Drive.</span></div><em id="portEtq">Opcional</em></li>
         <li><span class="ico-r">🪪</span><div><b>Tus datos</b><span>Cédula o pasaporte, fecha de nacimiento, correo, celular y ciudad donde vives.</span></div><em class="obl">Obligatorio</em></li>
         <li><span class="ico-r">💵</span><div><b>Tu aspiración salarial</b><span>Cuánto esperas ganar al mes, en dólares (una sola cifra).</span></div><em class="obl">Obligatorio</em></li>
         <li><span class="ico-r">🔗</span><div><b>Tu perfil de LinkedIn</b><span>El enlace, si tienes uno.</span></div><em>Opcional</em></li>
@@ -498,14 +498,14 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
             <span class="ayuda">PDF o imagen · máx. 10 MB</span>
           </label>
         </div>
-        <div class="campo">Portafolio <span class="ayuda">Opcional</span>
+        <div class="campo"><span id="portTit">Portafolio</span> <span class="ayuda" id="portAyuda">Opcional</span>
           <label class="soltar" id="zonaPort">
             <input type="file" id="portafolio" accept="application/pdf,image/png,image/jpeg,image/webp">
             <span class="ico">↑</span><span class="txt">Arrastra tu archivo o toca para buscarlo</span>
             <span class="ayuda">PDF o imagen · máx. 10 MB</span>
           </label>
         </div>
-        <label class="campo completo">Enlace a portafolio en línea <span class="ayuda">Opcional · Behance, web personal, Drive…</span>
+        <label class="campo completo">Enlace a portafolio en línea <span class="ayuda" id="linkPortAyuda">Opcional · Behance, web personal, Drive…</span>
           <input id="linkPortafolio" type="url" inputmode="url" placeholder="https://">
         </label>
       </div>
@@ -683,7 +683,7 @@ window.google = { script: { run: (function crear(ok, mal) { return new Proxy({},
   const TOKEN_INICIAL = '' || PARAMS_URL.get('t') || '';
   const MAX_MB = Number('10');
   const AVATAR_FOTO = '';
-  const TIEMPOS = JSON.parse('{\x22prep\x22:10,\x22voz\x22:60,\x22escrita\x22:120,\x22stt\x22:\x22auto\x22}');
+  const TIEMPOS = JSON.parse('\u007b\x22prep\x22:10,\x22voz\x22:60,\x22escrita\x22:120,\x22stt\x22:\x22auto\x22\u007d');
   document.querySelectorAll('.t-prep').forEach(el => { el.textContent = TIEMPOS.prep; });
 </script>
 <script>
@@ -782,6 +782,15 @@ function elegir(id) {
     (vacante.objetivo || vacante.resumen ? '<span class="objetivo-t">Objetivo del cargo</span><p class="objetivo">' + esc(vacante.objetivo || vacante.resumen) + '</p>' : '') +
     (!enlaceFijo && vacantes.length > 1 ? '<button type="button" class="btn mini" id="btnCambiar">← Elegir otra vacante</button>' : '');
   if ($('btnCambiar')) $('btnCambiar').addEventListener('click', pintarLista);
+  
+  const req = !!vacante.portafolio;
+  $('portEtq').textContent = req ? 'Obligatorio' : 'Opcional';
+  $('portEtq').classList.toggle('obl', req);
+  $('portTxt').textContent = req ? 'Este cargo lo requiere: un archivo PDF o imagen, o el enlace a tu Behance, web o Drive (con uno basta).'
+    : 'Si tienes: un archivo PDF o imagen, o el enlace a tu Behance, web o Drive.';
+  $('portTit').textContent = req ? 'Portafolio *' : 'Portafolio';
+  $('portAyuda').textContent = req ? 'Obligatorio · archivo o enlace (con uno basta)' : 'Opcional';
+  $('linkPortAyuda').textContent = req ? 'Behance, web personal, Drive… · o adjunta el archivo arriba' : 'Opcional · Behance, web personal, Drive…';
   error('');
   $('antes').classList.remove('oculto');
   $('form').classList.add('oculto');
@@ -867,6 +876,10 @@ $('form').addEventListener('submit', async e => {
     if (v(id) && !/^https?:\/\//i.test(v(id))) { $(id).focus(); return error('Los enlaces deben empezar con https://'); }
   }
   if (!$('cv').files[0]) return error('Adjunta tu hoja de vida.');
+  if (vacante && vacante.portafolio && !$('portafolio').files[0] && !v('linkPortafolio')) {
+    $('linkPortafolio').focus();
+    return error('Este cargo requiere tu portafolio: adjunta el archivo o pega el enlace a tu portafolio en línea (con uno basta).');
+  }
   if (!$('consentimiento').checked) return error('Para continuar debes aceptar la autorización de tratamiento de datos.');
 
   $('btnEnviar').disabled = true;
